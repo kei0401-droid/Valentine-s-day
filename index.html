@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine’s bb 💜</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #2a003f, #4b0082);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+.heart {
+    position: absolute;
+    color: #c77dff;
+    animation: floatUp linear infinite;
+    opacity: 0.8;
+}
+@keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+.heart-box {
+    width: 150px;
+    height: 150px;
+    background: purple;
+    position: relative;
+    transform: rotate(-45deg);
+    cursor: pointer;
+    box-shadow: 0 0 30px #c77dff;
+}
+.heart-box:before,
+.heart-box:after {
+    content: "";
+    width: 150px;
+    height: 150px;
+    background: purple;
+    border-radius: 50%;
+    position: absolute;
+}
+.heart-box:before { top: -75px; left: 0; }
+.heart-box:after { left: 75px; top: 0; }
+
+.content {
+    display: none;
+    text-align: center;
+    position: absolute;
+    animation: fadeIn 1.5s ease forwards;
+}
+.content img {
+    width: 260px;
+    margin-bottom: 20px;
+}
+.message {
+    font-size: 38px;
+    color: white;
+    font-weight: bold;
+    text-shadow: 0 0 10px #c77dff, 0 0 25px #c77dff;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+<body>
+
+<div class="heart-box" onclick="openBox()"></div>
+
+<div class="content" id="content">
+    <img src="flower.png" alt="Flower">
+    <div class="message">Happy Valentine’s bb 💜</div>
+</div>
+
+<script>
+function openBox() {
+    document.querySelector('.heart-box').style.display = 'none';
+    document.getElementById('content').style.display = 'block';
+}
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = "💜";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    heart.style.fontSize = (Math.random() * 25 + 15) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
